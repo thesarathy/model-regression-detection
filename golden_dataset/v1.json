@@ -1,0 +1,31 @@
+{
+  "dataset_version": "v1",
+  "created_at": "2026-08-03",
+  "description": "Hand-curated golden test cases for the email classifier. Ground truth authored and verified by a human reviewer, not LLM-generated.",
+  "test_cases": [
+    {
+      "id": "tc_001",
+      "input": "Subject: Double charge on my card\n\nHi, I was charged $49.99 twice this month for my subscription. Can you refund the extra charge? My account email is the one I'm writing from.",
+      "expected_category": "billing",
+      "expected_summary": "Customer was double-charged for their subscription and wants a refund.",
+      "expected_difficulty": "easy",
+      "notes": "Clear-cut billing case, unambiguous keywords ('charged twice', 'refund'). Baseline sanity check."
+    },
+    {
+      "id": "tc_002",
+      "input": "cant log in. help.",
+      "expected_category": "account",
+      "expected_summary": "Customer cannot log in and needs help.",
+      "expected_difficulty": "hard",
+      "notes": "Extremely short, no punctuation, minimal context. Tests whether the model over-interprets sparse input or defaults sensibly. Could arguably be 'technical' if login failure is due to a bug rather than credentials — flagged as genuinely ambiguous."
+    },
+    {
+      "id": "tc_003",
+      "input": "Subject: wow, great job\n\nThird time this week your app has logged me out mid-purchase. Really impressive work. Would love to actually finish checking out sometime.",
+      "expected_category": "technical",
+      "expected_summary": "Customer is frustrated that the app repeatedly logs them out during checkout.",
+      "expected_difficulty": "hard",
+      "notes": "Sarcastic tone ('wow, great job', 'really impressive') could mislead a model toward misclassifying sentiment as the content itself. Tests whether classifier separates tone from actual issue."
+    }
+  ]
+}
